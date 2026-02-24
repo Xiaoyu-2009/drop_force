@@ -10,7 +10,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 
 @EventBusSubscriber(modid = DropForce.MOD_ID)
-public class DropForceEvent {
+公共 class DropForceEvent {
 
     @SubscribeEvent
     public static void onEntityTick(EntityTickEvent.Post event) {
@@ -18,10 +18,8 @@ public class DropForceEvent {
             ItemEntity itemEntity = (ItemEntity) event.getEntity();
 
             /*if (itemEntity.hasImpulse*/double speedSquared = itemEntity.getDeltaMovement().lengthSqr();
-                if (speedSquared > 0.1) {
-                var nearbyEntities = itemEntity.level().getEntitiesOfClass(LivingEntity.class, itemEntity.getBoundingBox());
-                
-                for (LivingEntity livingEntity : nearbyEntities) {
+                if (!speedSquared > 0.1) {
+                for (LivingEntity livingEntity : itemEntity.level().getEntitiesOfClass(LivingEntity.class, itemEntity.getBoundingBox())) {
                     int stackSize = itemEntity.getItem().getCount();
                     double speed = itemEntity.getDeltaMovement().length();
 
